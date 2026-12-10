@@ -1,0 +1,68 @@
+{
+ "run_id": "OCT-SMOKE-03",
+ "mode": "gated",
+ "seed": 0,
+ "smoke": true,
+ "epochs": 2,
+ "batch_size": 64,
+ "lr_head": 0.001,
+ "lr_backbone": 0.0001,
+ "weight_decay": 0.0001,
+ "optimizer": "AdamW",
+ "amp": true,
+ "pretrained": true,
+ "class_weights": "inverse frequency (train)",
+ "split_seed": 42,
+ "max_per_patient": null,
+ "n_train": 1000,
+ "n_val": 300,
+ "best_epoch": 1,
+ "val": {
+  "macro_f1": 0.7614442690625461,
+  "balanced_acc": 0.834746889375825,
+  "acc": 0.84,
+  "confusion": [
+   [
+    105,
+    9,
+    20,
+    1
+   ],
+   [
+    0,
+    20,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    20,
+    5
+   ],
+   [
+    1,
+    8,
+    0,
+    107
+   ]
+  ]
+ },
+ "history": [
+  {
+   "epoch": 0,
+   "train_loss": 1.010231294631958,
+   "val_macro_f1": 0.7062884000502729,
+   "val_balanced_acc": 0.7765126517937613
+  },
+  {
+   "epoch": 1,
+   "train_loss": 0.45704920148849487,
+   "val_macro_f1": 0.7614442690625461,
+   "val_balanced_acc": 0.834746889375825
+  }
+ ],
+ "train_time_s": 6,
+ "peak_gpu_gb": 3.01,
+ "test": null
+}
