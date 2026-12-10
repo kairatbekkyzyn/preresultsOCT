@@ -20,8 +20,18 @@ We compare four models on four-class OCT2017 (CNV, DME, drusen, normal; Mendeley
 | B1 | 0.947 ± 0.002 | 0.970 ± 0.013 | 0.970 |
 | Hybrid A | 0.947 ± 0.002 | 0.963 ± 0.008 | 0.963 |
 | Hybrid B | 0.944 ± 0.002 | 0.960 ± 0.008 | 0.960 |
+| Hybrid B, fixed gate 0.5 (post-hoc ablation) | 0.946 ± 0.002 | 0.962 ± 0.012 | 0.962 |
 
-The hybrids show no gain over EfficientNet-B0 alone: the differences are within the spread between seeds.
+The hybrids show no gain over EfficientNet-B0 alone: the differences are within the spread between seeds, and a fixed gate performs like the learned one.
+
+Inference time per image on a T4 (mixed precision, random 224×224 input, no data loading):
+
+| Model | Batch size 1 | Batch size 64 |
+|---|---|---|
+| B2 | 7.0 ms | 1.4 ms |
+| B1 | 9.3 ms | 0.76 ms |
+| Hybrid A | 16.3 ms | 2.25 ms |
+| Hybrid B | 16.4 ms | 2.2 ms |
 The test set (1,000 images, 250 per class) was evaluated once per run with the best-validation checkpoint, after all settings were fixed.
 These are preliminary results (three seeds, one dataset); see the paper for the limitations.
 
@@ -46,7 +56,7 @@ These are preliminary results (three seeds, one dataset); see the paper for the 
 | `runs/` | One JSON per run: configuration, validation metrics and history, training time, peak GPU memory |
 | `test_results.json` | Test metrics and confusion matrices of the 12 main runs |
 | `dataset_audit.json` | Output of `dataset_audit.py` |
-| `latency.json`, `test_results_ablation.json` | Latency and fixed-gate ablation (added after the main test evaluation) |
+| `latency.json`, `test_results_ablation.json` | Latency and fixed-gate ablation (added after the main test evaluation; the ablation is post-hoc) |
 
 Model checkpoints (about 210 MB) are not included in the repository.
 
