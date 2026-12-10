@@ -1,0 +1,86 @@
+{
+ "run_id": "OCT-HA-S1",
+ "mode": "concat",
+ "seed": 1,
+ "smoke": false,
+ "epochs": 5,
+ "batch_size": 128,
+ "lr_head": 0.001,
+ "lr_backbone": 0.0001,
+ "weight_decay": 0.0001,
+ "optimizer": "AdamW",
+ "amp": true,
+ "pretrained": true,
+ "class_weights": "inverse frequency (train)",
+ "split_seed": 42,
+ "max_per_patient": null,
+ "n_train": 96011,
+ "n_val": 12298,
+ "best_epoch": 3,
+ "val": {
+  "macro_f1": 0.9476897492762743,
+  "balanced_acc": 0.9671002044562897,
+  "acc": 0.9727597983411936,
+  "confusion": [
+   [
+    5105,
+    81,
+    40,
+    2
+   ],
+   [
+    20,
+    939,
+    2,
+    22
+   ],
+   [
+    17,
+    0,
+    777,
+    13
+   ],
+   [
+    7,
+    30,
+    101,
+    5142
+   ]
+  ]
+ },
+ "history": [
+  {
+   "epoch": 0,
+   "train_loss": 0.24916450996055295,
+   "val_macro_f1": 0.9121682914275934,
+   "val_balanced_acc": 0.9562881983091426
+  },
+  {
+   "epoch": 1,
+   "train_loss": 0.13951782336288288,
+   "val_macro_f1": 0.931837295268386,
+   "val_balanced_acc": 0.9570758781699005
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.10480575367425846,
+   "val_macro_f1": 0.9443716292641532,
+   "val_balanced_acc": 0.9622346074180939
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.08581874194227497,
+   "val_macro_f1": 0.9476897492762743,
+   "val_balanced_acc": 0.9671002044562897
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.07239956088819877,
+   "val_macro_f1": 0.9371439862183816,
+   "val_balanced_acc": 0.9638890697512059
+  }
+ ],
+ "train_time_s": 1286,
+ "peak_gpu_gb": 5.86,
+ "test": null
+}
