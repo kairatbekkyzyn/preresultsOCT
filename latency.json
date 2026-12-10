@@ -1,0 +1,36 @@
+{
+ "device": "Tesla T4",
+ "dinov2_vits14_params": 22056576,
+ "dino_bs1": {
+  "ms_per_batch": 6.95,
+  "ms_per_image": 6.954
+ },
+ "cnn_bs1": {
+  "ms_per_batch": 9.26,
+  "ms_per_image": 9.262
+ },
+ "concat_bs1": {
+  "ms_per_batch": 16.31,
+  "ms_per_image": 16.308
+ },
+ "gated_bs1": {
+  "ms_per_batch": 16.38,
+  "ms_per_image": 16.377
+ },
+ "dino_bs64": {
+  "ms_per_batch": 91.19,
+  "ms_per_image": 1.425
+ },
+ "cnn_bs64": {
+  "ms_per_batch": 48.56,
+  "ms_per_image": 0.759
+ },
+ "concat_bs64": {
+  "ms_per_batch": 144.08,
+  "ms_per_image": 2.251
+ },
+ "gated_bs64": {
+  "ms_per_batch": 142.39,
+  "ms_per_image": 2.225
+ }
+}
