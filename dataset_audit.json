@@ -1,0 +1,138 @@
+{
+ "images_per_patient_train": {
+  "patients": 4785,
+  "mean": 22.64,
+  "median": 10.0,
+  "max": 813,
+  "min": 1
+ },
+ "patients_per_class_train": {
+  "CNV": 791,
+  "DME": 709,
+  "DRUSEN": 713,
+  "NORMAL": 3434
+ },
+ "patients_with_several_classes_train": 741,
+ "images_per_patient_test": {
+  "patients": 635,
+  "mean": 1.57,
+  "median": 1.0,
+  "max": 18,
+  "min": 1
+ },
+ "patients_per_class_test": {
+  "CNV": 178,
+  "DME": 167,
+  "DRUSEN": 169,
+  "NORMAL": 171
+ },
+ "patients_with_several_classes_test": 46,
+ "image_sizes": {
+  "test/CNV": {
+   "w_min": 768.0,
+   "w_median": 1024.0,
+   "w_max": 1536.0,
+   "h_min": 496.0,
+   "h_median": 496.0,
+   "h_max": 496.0
+  },
+  "test/DME": {
+   "w_min": 768.0,
+   "w_median": 1024.0,
+   "w_max": 1536.0,
+   "h_min": 496.0,
+   "h_median": 496.0,
+   "h_max": 496.0
+  },
+  "test/DRUSEN": {
+   "w_min": 642.0,
+   "w_median": 1024.0,
+   "w_max": 1536.0,
+   "h_min": 277.0,
+   "h_median": 496.0,
+   "h_max": 496.0
+  },
+  "test/NORMAL": {
+   "w_min": 1024.0,
+   "w_median": 1024.0,
+   "w_max": 1536.0,
+   "h_min": 496.0,
+   "h_median": 496.0,
+   "h_max": 496.0
+  },
+  "train/CNV": {
+   "w_min": 384.0,
+   "w_median": 512.0,
+   "w_max": 1536.0,
+   "h_min": 496.0,
+   "h_median": 496.0,
+   "h_max": 496.0
+  },
+  "train/DME": {
+   "w_min": 512.0,
+   "w_median": 512.0,
+   "w_max": 1536.0,
+   "h_min": 496.0,
+   "h_median": 512.0,
+   "h_max": 512.0
+  },
+  "train/DRUSEN": {
+   "w_min": 512.0,
+   "w_median": 512.0,
+   "w_max": 1536.0,
+   "h_min": 496.0,
+   "h_median": 496.0,
+   "h_max": 496.0
+  },
+  "train/NORMAL": {
+   "w_min": 384.0,
+   "w_median": 512.0,
+   "w_max": 1536.0,
+   "h_min": 496.0,
+   "h_median": 496.0,
+   "h_max": 496.0
+  }
+ },
+ "image_size_counts_top": {
+  "512x496": 58037,
+  "768x496": 29749,
+  "1536x496": 11512,
+  "512x512": 8659,
+  "1024x496": 1329,
+  "384x496": 21,
+  "642x277": 1,
+  "900x455": 1
+ },
+ "pixel_mean_std_per_class": {
+  "CNV": {
+   "mean_of_image_means": 51.29,
+   "mean_of_image_stds": 49.65
+  },
+  "DME": {
+   "mean_of_image_means": 50.51,
+   "mean_of_image_stds": 50.36
+  },
+  "DRUSEN": {
+   "mean_of_image_means": 48.92,
+   "mean_of_image_stds": 49.71
+  },
+  "NORMAL": {
+   "mean_of_image_means": 46.31,
+   "mean_of_image_stds": 48.71
+  }
+ },
+ "near_duplicates_test_vs_train": {
+  "dist<=0": 0,
+  "dist<=2": 3,
+  "dist<=4": 55,
+  "dist<=8": 550,
+  "n_queries": 1000
+ },
+ "near_duplicates_val_vs_train": {
+  "dist<=0": 6,
+  "dist<=2": 224,
+  "dist<=4": 1779,
+  "dist<=8": 8524,
+  "n_queries": 12298
+ }
+}
