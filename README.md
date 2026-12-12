@@ -32,6 +32,10 @@ Inference time per image on a T4 (mixed precision, random 224×224 input, no dat
 | B1 | 9.3 ms | 0.76 ms |
 | Hybrid A | 16.3 ms | 2.25 ms |
 | Hybrid B | 16.4 ms | 2.2 ms |
+Post-hoc complementarity check (saved checkpoints, seeds 0, 1, 2; no setting changed): of the images misclassified by B1, frozen DINOv2 (B2) classified correctly
+25 of 37, 24 of 38 and 10 of 15 on the test set (63–68%), and 125–152 of 323–345 on the validation set (39–45%). The share of images with at least one correct
+prediction among B1 and B2 is 0.986–0.995 on test (B1 alone 0.962–0.985); this is an upper bound, not an achievable accuracy.
+
 The test set (1,000 images, 250 per class) was evaluated once per run with the best-validation checkpoint, after all settings were fixed.
 These are preliminary results (three seeds, one dataset); see the paper for the limitations.
 
@@ -50,12 +54,13 @@ These are preliminary results (three seeds, one dataset); see the paper for the 
 
 | File | Content |
 |---|---|
-| `oct_pipeline.py` | Whole pipeline as `# %%` blocks: index and split, image cache, DINOv2 features, models, training, test evaluation, gate ablation, latency |
+| `oct_pipeline.py` | Whole pipeline as `# %%` blocks: index and split, image cache, DINOv2 features, models, training, test evaluation, gate ablation, latency, complementarity check |
 | `dataset_audit.py` | Dataset audit (patients, image sizes, pixel statistics, perceptual-hash near-duplicates) |
 | `index_split.csv` | Patient-level split: path, label, patient ID, subset (train / val / test) |
 | `runs/` | One JSON per run: configuration, validation metrics and history, training time, peak GPU memory |
 | `test_results.json` | Test metrics and confusion matrices of the 12 main runs |
 | `dataset_audit.json` | Output of `dataset_audit.py` |
+| `complementarity.json`, `predictions.npz` | Post-hoc check of how often B2 is correct where B1 is wrong; predicted labels of all 12 main runs on the test and validation sets (block 13) |
 | `latency.json`, `test_results_ablation.json` | Latency and fixed-gate ablation (added after the main test evaluation; the ablation is post-hoc) |
 
 Model checkpoints (about 210 MB) are not included in the repository.
