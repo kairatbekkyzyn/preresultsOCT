@@ -1,6 +1,6 @@
 # Frozen DINOv2 + EfficientNet-B0 fusion for retinal OCT classification
 
-Code and results for the preliminary paper *Fusing Frozen DINOv2 and EfficientNet-B0 Features for Retinal OCT Classification: A Patient-Level Comparison*
+Code and results for the preliminary paper *Evaluating DINOv2 and EfficientNet-B0 Feature Fusion for Retinal OCT Classification*
 (N. Kairatbekkyzy, M. Ryspayeva, Astana IT University).
 
 We compare four models on four-class OCT2017 (CNV, DME, drusen, normal; Mendeley Data version 3) under a patient-level protocol:
@@ -22,7 +22,7 @@ We compare four models on four-class OCT2017 (CNV, DME, drusen, normal; Mendeley
 | Hybrid B | 0.944 ± 0.002 | 0.960 ± 0.008 | 0.960 |
 | Hybrid B, fixed gate 0.5 (post-hoc ablation) | 0.946 ± 0.002 | 0.962 ± 0.012 | 0.962 |
 
-The hybrids show no gain over EfficientNet-B0 alone: the differences are within the spread between seeds, and a fixed gate performs like the learned one.
+Neither hybrid improved the mean test macro-F1 over EfficientNet-B0 alone (0.970, against 0.963 and 0.960). In the post-hoc ablation, the fixed gate gave a similar mean (0.962) to the learned gate (0.960).
 
 Inference time per image on a T4 (mixed precision, random 224×224 input, no data loading):
 
@@ -32,6 +32,7 @@ Inference time per image on a T4 (mixed precision, random 224×224 input, no dat
 | B1 | 9.3 ms | 0.76 ms |
 | Hybrid A | 16.3 ms | 2.25 ms |
 | Hybrid B | 16.4 ms | 2.2 ms |
+
 Post-hoc complementarity check (saved checkpoints, seeds 0, 1, 2; no setting changed): of the images misclassified by B1, frozen DINOv2 (B2) classified correctly
 25 of 37, 24 of 38 and 10 of 15 on the test set (63–68%), and 125–152 of 323–345 on the validation set (39–45%). The share of images with at least one correct
 prediction among B1 and B2 is 0.986–0.995 on test (B1 alone 0.962–0.985); this is an upper bound, not an achievable accuracy.
@@ -68,7 +69,7 @@ Model checkpoints (about 210 MB) are not included in the repository.
 ## Reproduce (Kaggle)
 
 1. Create a notebook with a GPU (T4) and add the OCT2017 version 3 dataset as input. Internet must be on (ImageNet weights, DINOv2 from `torch.hub`).
-2. Paste `oct_pipeline.py`, set the flags at the end (`RUN_TEST`, `RUN_ABLATION`, `RUN_LATENCY`) and run it. The first run builds the image cache (about 3 to 15 minutes)
+2. Paste `oct_pipeline.py`, set the flags at the end (`RUN_TEST`, `RUN_ABLATION`, `RUN_LATENCY`, `RUN_COMPLEMENT`) and run it. The first run builds the image cache (about 3 to 15 minutes)
    and the DINOv2 features; finished runs are skipped on re-runs.
 3. Long runs are best done with *Save & Run All (Commit)*: interactive sessions stop after about 40 minutes of inactivity and lose `/kaggle/working`.
 
@@ -83,5 +84,5 @@ Code licence: MIT (see the `LICENSE` file).
 ## Notes
 
 - The patient-level check is by patient ID only; near-duplicates and several IDs for one patient cannot be excluded (see the audit and the paper).
-- In our copy the training folder has 108,309 images from 4,785 patient IDs and the test folder 1,000 images from 635 IDs; the original article reports 108,312 images and 4,686 / 633 patients.
+- In the files we used (downloaded from Mendeley Data and uploaded to Kaggle) the training folder has 108,309 images from 4,785 patient IDs and the test folder 1,000 images from 635 IDs; the original article reports 108,312 images and 4,686 / 633 patients.
 - Not a medical device; no clinical evidence.
