@@ -78,6 +78,7 @@ Python 3, PyTorch, torchvision, scikit-learn, pandas, NumPy, Pillow (SciPy for t
 
 OCT2017 is not redistributed here: Kermany, Zhang and Goldbaum, *Large dataset of labeled optical coherence tomography (OCT) and chest X-ray images*,
 Mendeley Data, version 3, 2018, doi:10.17632/rscbjbr9sj.3 (CC BY 4.0). The original article is Kermany et al., *Cell* 172(5):1122–1131, 2018.
+Code licence: MIT (see the `LICENSE` file).
 
 ## Notes
 
